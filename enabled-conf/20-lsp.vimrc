@@ -252,6 +252,11 @@ vim.lsp.config('ruff', {
   },
 })
 
+-- completion = {
+--   callable = {
+--     snippets = "none",
+--   },
+-- },
 vim.lsp.config('rust_analyzer', {
   on_attach = on_attach,
   settings = {

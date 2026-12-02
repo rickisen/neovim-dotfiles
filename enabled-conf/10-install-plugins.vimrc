@@ -219,6 +219,8 @@ Plug 'preservim/vim-pencil'
 
 Plug 'folke/zen-mode.nvim'
 
+Plug 'zooxyt/Ultisnips-rust'
+
 " run and configure linters
 Plug 'mfussenegger/nvim-lint'
 
