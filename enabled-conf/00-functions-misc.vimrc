@@ -153,3 +153,33 @@ command! CopyAbsolutePath call CopyAbsolutePath()
 
 " nnoremap <F7> :call GenAndOpen()<CR>
 "
+
+" lists what binds in the given modes are available to remap without
+" conflicts.
+function! ListUnusedCtrlBinds(...) abort
+if empty(a:000)
+  echoerr 'Pass one or more modes, such as "i" or "i", "s".'
+  return
+endif
+
+let unused = []
+
+for n in range(char2nr('a'), char2nr('z'))
+  let key = '<C-' . nr2char(n) . '>'
+  let available_in_all_modes = 1
+
+  for mode in a:000
+    if !empty(maparg(key, mode, 0, 1))
+      let available_in_all_modes = 0
+      break
+    endif
+  endfor
+
+  if available_in_all_modes
+    call add(unused, key)
+  endif
+endfor
+
+echo join(unused, "\n")
+endfunction
+command! -nargs=+ ListUnusedCtrlBinds call ListUnusedCtrlBinds(<f-args>)
